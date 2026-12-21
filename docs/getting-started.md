@@ -4,7 +4,7 @@ From an empty terminal to your first `test-cases` run in about 10 minutes. Most 
 
 ## What you need
 
-- **Node.js 20 or later.** Node 22.15 or later if your company network re-signs HTTPS (see [Behind a company network](#behind-a-company-network)). Check with `node --version`.
+- **Node.js 24 or later.** If your company network re-signs HTTPS, see [Behind a company network](#behind-a-company-network). Check with `node --version`.
 - **A Jira Cloud site**, and an API token for your Atlassian account: create one at <https://id.atlassian.com/manage-profile/security/api-tokens>.
 - **To push test cases to Xray Cloud** (optional): an Xray API key, which is a client ID and a secret. A Jira admin creates it in Jira under Apps, Xray, API Keys.
 - **A model**, in one of two ways:
@@ -127,7 +127,7 @@ npm config set cafile /path/to/company-ca.pem
 
 **doctor shows a certificate error** (`UNABLE_TO_GET_ISSUER_CERT_LOCALLY`, `SELF_SIGNED_CERT_IN_CHAIN`). Node doesn't trust the company certificate. You can fix this two ways:
 
-- With Node 22.15 or later, run with `NODE_OPTIONS=--use-system-ca` (PowerShell: `$env:NODE_OPTIONS = "--use-system-ca"`). Node then uses the operating system's certificates.
+- Run with `NODE_OPTIONS=--use-system-ca` (PowerShell: `$env:NODE_OPTIONS = "--use-system-ca"`). Node then uses the operating system's certificates.
 - Or set `NODE_EXTRA_CA_CERTS` to the company CA file (`.pem`).
 
 Never set `NODE_TLS_REJECT_UNAUTHORIZED=0`: it turns off the certificate checks that protect your Jira and Xray tokens.

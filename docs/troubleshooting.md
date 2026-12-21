@@ -9,7 +9,7 @@ Start with `agent-qa doctor` in your project folder. Each failing line ends with
 | `npx : File …\npx.ps1 cannot be loaded because running scripts is disabled` (PowerShell) | Run `npx.cmd` instead of `npx`, or allow local scripts for your account: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. |
 | `npx` hangs, or fails with a certificate error | npm can't reach the registry through your company network. Set npm's proxy and CA file: [getting-started.md](getting-started.md#behind-a-company-network). |
 | The install takes over a minute on Windows | That's npm on Windows (76 s measured, against 5 to 11 s on Linux). Install once in the project, `npm install --save-dev sf-agent-qa@next`, instead of `npx` each time. |
-| `npm warn EBADENGINE Unsupported engine`, or a crash as it starts | Agent-QA needs Node.js 20 or later. Check with `node --version`. |
+| `npm warn EBADENGINE Unsupported engine`, or a crash as it starts | Agent-QA needs Node.js 24 or later. Check with `node --version`. |
 
 ## Setting up
 
@@ -21,7 +21,7 @@ Start with `agent-qa doctor` in your project folder. Each failing line ends with
 | `The OS keychain can't be used`, `refused` or `didn't keep` | There is no keychain here (a Linux server, WSL, a container), or on Windows the value is over 2560 bytes. Set the environment variable `NAME` instead: `${keychain:NAME}` reads it when the keychain has no entry. |
 | `agent-qa secret: the pasted value has more than one line` | The hidden prompt takes one line. Pipe a multi-line value in: `agent-qa secret set NAME < file`. |
 | `agent-qa secret: the name looks like a secret` | The value went where the name goes, so it is in your shell's history. Clear it there and rotate the secret, then run `agent-qa secret set NAME` and paste the value at the prompt. |
-| `UNABLE_TO_GET_ISSUER_CERT_LOCALLY`, `SELF_SIGNED_CERT_IN_CHAIN` | Your network re-signs HTTPS. Use `NODE_OPTIONS=--use-system-ca` (Node 22.15 or later), or set `NODE_EXTRA_CA_CERTS` to the company CA file. Never set `NODE_TLS_REJECT_UNAUTHORIZED=0`. |
+| `UNABLE_TO_GET_ISSUER_CERT_LOCALLY`, `SELF_SIGNED_CERT_IN_CHAIN` | Your network re-signs HTTPS. Use `NODE_OPTIONS=--use-system-ca`, or set `NODE_EXTRA_CA_CERTS` to the company CA file. Never set `NODE_TLS_REJECT_UNAUTHORIZED=0`. |
 | `ENOTFOUND` | The host name didn't resolve. Check the site in `agent-qa.yaml`, and the proxy. |
 | `timed out after 5000 ms` | Usually a proxy: set `HTTPS_PROXY`, and `NO_PROXY` for hosts that skip it. |
 | A schema line warning (`sf-agent-qa@… ` in the first line) | The `# yaml-language-server` line names another version. Change it to the version doctor names, so your editor checks the right keys. |

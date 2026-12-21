@@ -6,7 +6,7 @@ v2 lives on `master`. v1, the markdown prompt pack, is frozen on the `v1` branch
 
 ## Set up a clone
 
-You need Node.js 20.19 or later, or 22.12 or later. The test runner needs these, even though the package itself runs on any Node 20.
+You need Node.js 24 or later.
 
 ```bash
 git clone https://github.com/taouani/agent-qa.git

@@ -17,7 +17,7 @@ v2 is a release candidate, on the npm `next` tag. 2.0.0 is planned for 28 Februa
 
 ## Quickstart
 
-Requires Node.js 20 or later, a Jira Cloud site with an API token, and for pushes, an Xray Cloud API key. The step-by-step guide, with Windows and company-network notes, is [docs/getting-started.md](docs/getting-started.md).
+Requires Node.js 24 or later, a Jira Cloud site with an API token, and for pushes, an Xray Cloud API key. The step-by-step guide, with Windows and company-network notes, is [docs/getting-started.md](docs/getting-started.md).
 
 ```bash
 cd your-project
