@@ -15,7 +15,7 @@ npm ci
 npm run check
 ```
 
-`npm run check` runs the type check, lint, tests and build. Run it before every push: CI runs the same steps on Ubuntu and Windows, with Node 20, 22 and 24.
+`npm run check` runs the type check, lint, tests and build. Run it before every push: CI runs the same steps on Ubuntu, Windows and macOS, with Node 24 and 26.
 
 | Command | What it does |
 |---|---|

@@ -22,8 +22,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        node: [20, 22, 24]
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [24, 26]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -33,7 +33,7 @@ jobs:
       - run: npm ci
       # One job runs the browser tests and the browser leak gate, with the repo's own Playwright.
       - name: Install Chromium for the browser tests
-        if: matrix.os == 'ubuntu-latest' && matrix.node == 22
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 24
         run: |
           npx playwright install --with-deps chromium
           echo "AGENT_QA_PLAYWRIGHT_DIR=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
@@ -65,8 +65,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        node: [20, 22]
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [24, 26]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
