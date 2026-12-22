@@ -6,6 +6,7 @@
   },
   "changesets": [
     "api-tests",
+    "audit-cross-spawn",
     "audit-workflow",
     "cleanup-doctor-git",
     "cleanup-key-lock",
