@@ -49,7 +49,7 @@ afterEach(async () => {
 
 const byId = (results: CheckResult[]) => Object.fromEntries(results.map((r) => [r.id, r]));
 const doctor = (env: NodeJS.ProcessEnv, extra: Partial<Parameters<typeof runDoctor>[0]> = {}) =>
-  runDoctor({ cwd: dir, env, keyring: keyring({ "sf-agent-qa/xray-secret": "s3" }), fetch: okFetch, nodeVersion: "v22.1.0", caseInsensitive: false, ...extra });
+  runDoctor({ cwd: dir, env, keyring: keyring({ "sf-agent-qa/xray-secret": "s3" }), fetch: okFetch, nodeVersion: "v24.0.0", caseInsensitive: false, ...extra });
 
 describe("agent-qa doctor", () => {
   it("passes a complete setup", async () => {
@@ -104,7 +104,7 @@ describe("agent-qa doctor", () => {
 
   it("fails on an old Node, a bad config, and an invalid vault key", async () => {
     await writeFile(join(dir, "agent-qa.yaml"), "version: 1\ngit:\n  platform: github\n  repo: a/b\n  token: hunter2\n");
-    const results = byId(await doctor({ AGENT_QA_VAULT_KEY: "c2hvcnQ=" }, { nodeVersion: "v18.19.0" }));
+    const results = byId(await doctor({ AGENT_QA_VAULT_KEY: "c2hvcnQ=" }, { nodeVersion: "v22.21.0" }));
     expect(results.node!.status).toBe("fail");
     expect(results.config).toMatchObject({ status: "fail", detail: expect.stringMatching(/line 5: git.token/) });
     expect(results.secrets!.status).toBe("skip");
@@ -151,7 +151,7 @@ describe("agent-qa doctor", () => {
   it("reports an unusable proxy URL in the services check", async () => {
     await writeFile(join(dir, "agent-qa.yaml"), CONFIG);
     const env = { ...ENV, HTTPS_PROXY: "socks5://proxy:1080" };
-    const results = byId(await runDoctor({ cwd: dir, env, keyring: keyring({ "sf-agent-qa/xray-secret": "s3" }), nodeVersion: "v22.1.0", caseInsensitive: false }));
+    const results = byId(await runDoctor({ cwd: dir, env, keyring: keyring({ "sf-agent-qa/xray-secret": "s3" }), nodeVersion: "v24.0.0", caseInsensitive: false }));
     expect(results.network).toMatchObject({ status: "fail", detail: expect.stringContaining("SOCKS is not supported") });
   });
 

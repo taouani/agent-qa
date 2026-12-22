@@ -73,7 +73,7 @@ The audit log records what was asked and its outcome, but not who said yes. Reco
 ## Release and repository
 
 From the slice 5 reviews (9 Nov 2026):
-- `@cucumber/gherkin` stays on 39 while `engines` allows Node 20 before 20.10: releases 40 and later need import attributes.
+- `@cucumber/gherkin` is still on 39. Since `engines` now requires Node 24, releases 40 and later (which need import attributes) can be adopted.
 - `@playwright/test` stays at 1.49.1 as the oldest supported version; its advisory covers only `playwright install`. `esbuild`'s dev-server advisory doesn't apply (no dev server runs), and goes when tsup allows 0.28.
 - The lint message for an import of `src/index.ts` from inside `src` has an empty target name.
 

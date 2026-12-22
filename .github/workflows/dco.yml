@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v5
         if: github.event_name == 'pull_request'
         with:
-          node-version: 22
+          node-version: 24
       # The check's own scripts come from the base branch, so a pull request can't change
       # the rules it is checked by. Only a pull request that adds them runs its own copy.
       - name: Take the check from the base branch

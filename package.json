@@ -20,7 +20,7 @@
     "mcp"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "types": "./dist/index.d.ts",
   "bin": {
@@ -57,7 +57,7 @@
     "@changesets/cli": "^2.31.1",
     "@playwright/test": "1.49.1",
     "@types/cross-spawn": "^6.0.6",
-    "@types/node": "^20.19.43",
+    "@types/node": "^24.19.5",
     "eslint": "^9.39.5",
     "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-boundaries": "^7.4.2",

@@ -36,7 +36,7 @@ export interface DoctorOptions {
   caseInsensitive?: boolean;
 }
 
-const MIN_NODE_MAJOR = 20;
+const MIN_NODE_MAJOR = 24;
 const XRAY_CLOUD = "https://xray.cloud.getxray.app";
 const GIT_API: Record<string, string> = {
   github: "https://api.github.com",

@@ -6,7 +6,7 @@ v2 lives on `master`. v1, the markdown prompt pack, is frozen on the `v1` branch
 
 ## Set up a clone
 
-You need Node.js 20.19 or later, or 22.12 or later. The test runner needs these, even though the package itself runs on any Node 20.
+You need Node.js 24 or later.
 
 ```bash
 git clone https://github.com/taouani/agent-qa.git
@@ -15,7 +15,7 @@ npm ci
 npm run check
 ```
 
-`npm run check` runs the type check, lint, tests and build. Run it before every push: CI runs the same steps on Ubuntu and Windows, with Node 20, 22 and 24.
+`npm run check` runs the type check, lint, tests and build. Run it before every push: CI runs the same steps on Ubuntu, Windows and macOS, with Node 24 and 26.
 
 | Command | What it does |
 |---|---|
