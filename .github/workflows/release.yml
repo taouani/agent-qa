@@ -16,9 +16,10 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    # Publishing uses npm trusted publishing (OIDC): npmjs.com trusts this workflow file in
+    # this repository, so no token can publish. Forks skip the job.
+    if: github.repository == 'taouani/agent-qa'
     env:
-      # Until the NPM_TOKEN secret is added, the workflow does nothing.
-      HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
       HAS_APP: ${{ secrets.RELEASE_APP_ID != '' && secrets.RELEASE_APP_PRIVATE_KEY != '' }}
     steps:
       # With the release App's secrets (docs/planning/17), the "Version packages" pull request
@@ -38,11 +39,12 @@ jobs:
           node-version: 24
           cache: npm
           registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later, and dist-tag over OIDC needs 11.21.0.
+      - run: npm install -g npm@^11.21.0
       - run: npm ci
       # Opens a "Version packages" PR when changesets are pending; publishes when that PR is merged.
       - uses: changesets/action@v1
         id: changesets
-        if: env.HAS_NPM_TOKEN == 'true'
         with:
           # The action opens the pull request with this input, not with the env below.
           github-token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
@@ -52,17 +54,15 @@ jobs:
           publish: npm run release
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          # Signed build provenance on npm (the repository is public).
+          # No NPM_TOKEN on purpose: without it the action publishes with OIDC (trusted
+          # publishing), which also signs the build provenance (the repository is public).
           NPM_CONFIG_PROVENANCE: true
       # Prereleases also go on the `next` dist-tag, so `npm i sf-agent-qa@next` gets them
       # and `npm i sf-agent-qa` keeps giving the latest stable release.
       - name: Tag the prerelease as next
         if: steps.changesets.outputs.published == 'true' && hashFiles('.changeset/pre.json') != ''
+        # Over OIDC: the trusted publisher must have "Allow npm dist-tag" on.
         run: npm dist-tag add "sf-agent-qa@$(node -p "require('./package.json').version")" next
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       # A stable release (pre mode exited): `next` follows it, so `npm i sf-agent-qa@next`
       # never gives something older than `latest`, and the empty 0.0.0 placeholder is
       # deprecated (decision 6a). Both commands can be repeated, but a re-run of this job
@@ -72,6 +72,7 @@ jobs:
         run: |
           case "$(node -p "require('./package.json').version")" in *-*) echo "not a stable version"; exit 0;; esac
           npm dist-tag add "sf-agent-qa@$(node -p "require('./package.json').version")" next
-          npm deprecate sf-agent-qa@0.0.0 "Placeholder. Install sf-agent-qa@latest (Agent-QA v2)."
+          # deprecate has no OIDC path: it still needs the NPM_TOKEN secret.
+          NODE_AUTH_TOKEN="$NPM_TOKEN" npm deprecate sf-agent-qa@0.0.0 "Placeholder. Install sf-agent-qa@latest (Agent-QA v2)."
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

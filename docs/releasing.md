@@ -39,7 +39,9 @@ npm dist-tag add sf-agent-qa@<version> next
 npm deprecate sf-agent-qa@0.0.0 "Placeholder. Install sf-agent-qa@latest (Agent-QA v2)."
 ```
 
-The `NPM_TOKEN` secret must be an automation token (or a granular token that skips 2FA), or `npm deprecate` asks for a one-time code.
+Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC), so no token can publish. On npmjs.com, `sf-agent-qa`'s settings have a trusted publisher: GitHub Actions, user `taouani`, repository `agent-qa`, workflow `release.yml`, no environment, with "Allow npm dist-tag" on. If the publish fails with a 404 or 403, check that setting first.
+
+The `NPM_TOKEN` secret is now used only by `npm deprecate` at the first stable release, which has no OIDC path. It must be a granular token with read and write on the package and "Bypass 2FA", or `npm deprecate` asks for a one-time code.
 
 ## Before merging a "Version packages" pull request
 
